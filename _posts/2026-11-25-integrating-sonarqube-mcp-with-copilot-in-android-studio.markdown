@@ -134,12 +134,12 @@ For example, if you have a pipeline that checks Sonar issues on a pr diff and yo
 
 Create a SKILL.md file under your root project folder `.github/skills/fix-sonar/SKILL.md`
 
-You can use these instructions or change it according to your needs:
+You can use or change these instructions according to your needs:
 
 ```markdown
 ---
 name: fix-sonar
-description: Retrieve and fix SonarQube issues and code duplications for the pull request associated with the current Git branch.
+description: Explicit user command only. Invoke only when explicitly requested. Retrieve and fix SonarQube issues and code duplications for the pull request associated with the current Git branch.
 ---
 
 # SonarQube Instructions
@@ -163,3 +163,5 @@ When retrieving or fixing SonarQube findings:
 - Report any findings that could not be fixed and explain why.
 - Do not commit or push changes automatically.
 ```
+
+It seems that Copilot in Android Studio doesn't support **disable-model-invocation: true** parameter in frontmatter and it reads skills even when they are not explicitly invoked by the user. As a workaround, I added *"Explicit user command only. Invoke only when explicitly requested."* in the description. Adding this instruction in the description fixes the problem.
