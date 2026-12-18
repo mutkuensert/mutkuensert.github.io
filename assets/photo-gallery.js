@@ -1,4 +1,5 @@
 const icons = {
+  info: 'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 11V17M12 7V7.5',
   play: 'M6 4L20 12L6 20Z',
   pause: 'M8 5V19M16 5V19',
   zoom: 'M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15L21 21M7 10H13M10 7V13',
@@ -20,6 +21,7 @@ function createViewer() {
   viewer.setAttribute('aria-label', 'Photo viewer');
   viewer.innerHTML = `
     <div class="viewer-bar">
+      <button type="button" data-action="info" aria-expanded="false"></button>
       <div class="viewer-title"></div>
       <span class="viewer-count" aria-live="polite" aria-atomic="true"></span>
       <button type="button" data-action="play"></button>
@@ -33,7 +35,7 @@ function createViewer() {
     <button type="button" data-action="previous"></button>
     <button type="button" data-action="next"></button>
     <div class="viewer-caption"></div>`;
-  const labels = { previous: 'Previous photo', next: 'Next photo', close: 'Close viewer' };
+  const labels = { info: 'Photo details', previous: 'Previous photo', next: 'Next photo', close: 'Close viewer' };
   for (const button of viewer.querySelectorAll('button')) {
     button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>';
     const action = button.dataset.action;
@@ -122,6 +124,8 @@ export class PhotoGallery {
       });
     } else if (button?.hasAttribute('data-slideshow')) {
       this.open(0, true);
+    } else if (button === this.buttons.info) {
+      button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
     } else if (event.target === this.image || button === this.buttons.zoom) {
       if (!this.image.complete) return;
       this.setPlaying(false);
@@ -137,6 +141,7 @@ export class PhotoGallery {
 
   open(index = 0, autoplay = false) {
     if (!this.viewer || !this.photos[index]) return;
+    this.buttons.info.setAttribute('aria-expanded', 'false');
     this.viewer.showModal();
     this.show(index);
     this.setPlaying(autoplay && this.photos.length > 1);
@@ -152,6 +157,7 @@ export class PhotoGallery {
     const link = this.photos[this.index];
     const title = link.closest('[data-photo-set]')?.querySelector('[data-set-title]');
     const caption = (link.closest('figure') || this.root).querySelector('[data-caption]');
+    this.buttons.info.hidden = !title && !caption;
     this.viewer.querySelector('.viewer-title').replaceChildren(title?.cloneNode(true) ?? '');
     this.viewer.querySelector('.viewer-caption').replaceChildren(caption?.cloneNode(true) ?? '');
     this.viewer.querySelector('.viewer-count').textContent = this.photos.length > 1
