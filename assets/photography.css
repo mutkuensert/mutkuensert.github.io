@@ -1,0 +1,116 @@
+/* Give the photographs a wider canvas than the blog's reading column. */
+.photography-page {
+  --paper: #f5f2ec;
+  --muted: #aba9a5;
+  --rule: #343434;
+  --accent: #e6bc85;
+  background: #111213;
+  color: var(--paper);
+}
+
+.photography-page .wrapper {
+  max-width: 1280px;
+  padding-inline: clamp(20px, 6vw, 104px);
+}
+
+.photography-page .site-header,
+.photography-page .site-footer {
+  border-color: var(--rule);
+}
+
+.photography-page .site-header {
+  border-top: 0;
+  padding-block: 10px;
+  z-index: 1;
+}
+
+.photography-page .site-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--paper);
+  font-size: 1.15rem;
+  font-weight: 550;
+  letter-spacing: -.035em;
+  text-decoration: none;
+}
+
+.photography-page .site-title::before {
+  content: "";
+  width: 29px;
+  height: 29px;
+  background: url("aperture.svg") center / contain no-repeat;
+}
+
+.photography-page .site-nav .page-link {
+  margin-left: 12px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.photography-page .site-nav .page-link:hover,
+.photography-page .site-nav a[href$="/photography/"] {
+  color: var(--paper);
+}
+
+.photography-page .page-content {
+  padding: 0;
+}
+
+.photography-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4vw;
+  margin: clamp(36px, 4vw, 68px) 0 clamp(24px, 3vw, 52px);
+}
+
+.photography-intro h1 {
+  font: normal clamp(3rem, 5.8vw, 5.75rem)/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+  margin: 0;
+}
+
+.photography-intro p {
+  max-width: 490px;
+  font-size: .96rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.photography-rights {
+  color: var(--muted);
+  font-size: .875rem;
+  margin: 64px 0 28px;
+}
+
+@media (max-width: 800px) {
+  .photography-intro {
+    display: block;
+  }
+
+  .photography-intro p {
+    margin-top: 16px;
+    max-width: 56ch;
+    font-size: .88rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .photography-page .site-header {
+    padding-block: 4px;
+  }
+
+  .photography-page .site-nav {
+    background: #111213;
+    border-color: var(--rule);
+    top: 13px;
+    right: 5vw;
+  }
+
+  .photography-page .site-nav .menu-icon svg {
+    fill: var(--paper);
+  }
+}

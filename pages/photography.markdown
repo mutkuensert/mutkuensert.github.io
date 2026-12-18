@@ -1,10 +1,8 @@
 ---
-layout: page
+layout: photography
 title: Photography
 permalink: /photography/
 photography_page: "2026"
 ---
-
-{% include photography-intro.html %}
 
 {% include photo-gallery.html %}

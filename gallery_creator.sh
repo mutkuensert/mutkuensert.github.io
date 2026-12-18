@@ -1,33 +1,14 @@
 #!/bin/bash
-# run chmod u+x gallery_creator.sh in terminal then run ./gallery_creator.sh
+# Print entries for a set's photos list in _data/photography.yml.
+set -eu
 
-endpoints=(
-  "2019_beysehir/DSC_1095EDW.webp"
-  "2019_beysehir/DSC_1097ED2W.webp"
-  "2019_beysehir/DSC_1122EDW.webp"
-  "2019_beysehir/P2081871ED2W.webp"
-  "2019_beysehir/P2081864EDW.webp"
-  "2019_beysehir/P2081957EDW.webp"
-  "2019_beysehir/P2082189EDW.webp"
-  "2019_beysehir/P2082201EDW.webp"
-)
+if [ "$#" -eq 0 ]; then
+  set -- assets/image/2019_beysehir/*W.webp assets/image/2016_beysehir/*W.webp
+fi
 
-base_path="../../../assets/image"
-
-echo '<div class="swiper" data-my-swiper>'
-echo '    <div class="swiper-wrapper pswp-gallery" data-gallery>'
-
-for endpoint in "${endpoints[@]}"; do
-  echo '        <div class="swiper-slide">'
-  echo "            <a href=\"$base_path/$endpoint\" target=\"_blank\">"
-  echo "                <img src=\"$base_path/$endpoint\" alt=\"Image\" loading=\"lazy\" />"
-  echo '            </a>'
-  echo '            <div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>'
-  echo '        </div>'
-done
-
-echo '    </div>'
-echo '    <div class="swiper-button-next"></div>'
-echo '    <div class="swiper-button-prev"></div>'
-echo '    <div class="swiper-pagination"></div>'
-echo '</div>'
+ruby -rjson -e '
+  ARGV.each do |path|
+    abort "Missing image: #{path}" unless File.file?(path)
+    puts "          - image: #{path.delete_prefix("./").to_json}"
+  end
+' "$@"

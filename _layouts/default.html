@@ -3,13 +3,7 @@
 
 {%- include head.html -%}
 
-<head>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.min.css">
-</head>
-
-<body>
+<body{% if page.layout == "photography" %} class="photography-page"{% endif %}>
 
   {%- include header.html -%}
 
@@ -20,6 +14,8 @@
   </main>
 
   {%- include footer.html -%}
+  {%- if content contains "language-mermaid" -%}
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js"></script>
   <script>
     var config = {
       startOnLoad: false,
@@ -40,67 +36,7 @@
     mermaid.initialize(config);
     window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
   </script>
-
-  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js"></script>
-
-  <script>
-    document.querySelectorAll("[data-my-swiper]").forEach((container) => {
-      const caption = container.nextElementSibling && container.nextElementSibling.matches("[data-photo-gallery-caption]")
-        ? container.nextElementSibling
-        : null;
-
-      const syncCaption = (swiper) => {
-        if (!caption) {
-          return;
-        }
-
-        const activeIndex = swiper.activeIndex;
-        const activeCaption = caption.querySelector(`[data-photo-caption-index="${activeIndex}"]`);
-
-        caption.querySelectorAll("[data-photo-caption-index]").forEach((item) => {
-          item.hidden = item !== activeCaption;
-        });
-
-        caption.hidden = !activeCaption || activeCaption.textContent.trim() === "";
-      };
-
-      var swiper = new Swiper(container, {
-        autoHeight: true,
-        pagination: {
-          el: container.querySelector(".swiper-pagination"),
-          type: "fraction",
-        },
-        navigation: {
-          nextEl: container.querySelector(".swiper-button-next"),
-          prevEl: container.querySelector(".swiper-button-prev"),
-        },
-        on: {
-          init: syncCaption,
-          slideChange: syncCaption,
-        },
-      });
-    });
-
-    document.querySelectorAll('[data-gallery] [data-pswp-link]').forEach(link => {
-      const img = new Image();
-      img.onload = () => {
-        link.dataset.pswpWidth = img.width;
-        link.dataset.pswpHeight = img.height;
-      };
-      img.src = link.href;
-    });
-    document.querySelectorAll('[data-gallery]').forEach((galleryEl) => {
-      const lightbox = new PhotoSwipeLightbox({
-        gallery: galleryEl,
-        children: '[data-pswp-link]',
-        pswpModule: PhotoSwipe
-      });
-
-      lightbox.init();
-    });
-  </script>
+  {%- endif -%}
 </body>
 
 </html>

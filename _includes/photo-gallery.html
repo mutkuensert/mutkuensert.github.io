@@ -1,96 +1,70 @@
 {%- assign photography = site.data.photography -%}
-{%- assign gallery_pages = photography.pages -%}
-{%- assign default_gallery_page = gallery_pages.first.slug -%}
-{%- assign current_gallery_page = page.photography_page | default: default_gallery_page -%}
-{%- assign collections = photography.collections -%}
+{%- assign first_page = photography.pages.first.slug -%}
+{%- assign current_page = page.photography_page | default: first_page -%}
 
-{%- if gallery_pages -%}
-  <nav class="photo-page-nav" aria-label="Photography pages">
-    {%- for gallery_page in gallery_pages -%}
-      <a
-        class="photo-page-nav__link{% if gallery_page.slug == current_gallery_page %} photo-page-nav__link--active{% endif %}"
-        href="{{ gallery_page.url | relative_url }}"
-        {% if gallery_page.slug == current_gallery_page %}aria-current="page"{% endif %}>
-        {{ gallery_page.title }}
-      </a>
-    {%- endfor -%}
-  </nav>
-{%- endif -%}
-
-{%- assign rendered_collection_count = 0 -%}
-{%- for collection in collections -%}
-  {%- assign collection_page = collection.page | default: default_gallery_page -%}
-  {%- if gallery_pages == nil or collection_page == current_gallery_page -%}
-  {%- assign rendered_collection_count = rendered_collection_count | plus: 1 -%}
-  {%- assign sets = collection.sets -%}
-
-  <section class="photo-collection">
-    <header class="photo-collection__header">
-      <h2>{{ collection.title }}</h2>
-    </header>
-
-    {%- for set in sets -%}
-      <div class="photo-set">
-        {%- if set.title -%}
-          <p class="photo-set-title">{{ set.title }}</p>
-        {%- endif -%}
-
-        {%- assign has_gallery_caption = false -%}
-        {%- for photo in set.photos -%}
-          {%- if photo.title or photo.description -%}
-            {%- assign has_gallery_caption = true -%}
-          {%- endif -%}
-        {%- endfor -%}
-
-        <div class="swiper photo-gallery" data-my-swiper>
-          <div class="swiper-wrapper pswp-gallery" data-gallery>
-            {%- for photo in set.photos -%}
-              <div class="swiper-slide">
-                <figure class="photo-slide">
-                  <a class="photo-slide__image-link" href="{{ photo.image | relative_url }}" target="_blank" data-pswp-link>
-                    <img
-                      class="photo-slide__image"
-                      src="{{ photo.image | relative_url }}"
-                      alt="{{ photo.alt | default: photo.title | default: collection.title | escape }}"
-                      loading="lazy" />
-                  </a>
-                </figure>
-                <div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>
-              </div>
-            {%- endfor -%}
-          </div>
-          <div class="swiper-button-next"></div>
-          <div class="swiper-button-prev"></div>
-          <div class="swiper-pagination"></div>
-        </div>
-
-        {%- if has_gallery_caption -%}
-          <div class="photo-gallery-caption" data-photo-gallery-caption aria-live="polite" hidden>
-            {%- for photo in set.photos -%}
-              {%- assign has_caption = false -%}
-              {%- if photo.title or photo.description -%}
-                {%- assign has_caption = true -%}
-              {%- endif -%}
-
-              <div class="photo-gallery-caption__item" data-photo-caption-index="{{ forloop.index0 }}" {% unless has_caption %}hidden{% endunless %}>
-                {%- if photo.title -%}
-                  <strong class="photo-gallery-caption__title">{{ photo.title }}</strong>
-                {%- endif -%}
-                {%- if photo.description -%}
-                  <div class="photo-gallery-caption__description">
-                    <p>{{ photo.description }}</p>
-                  </div>
-                {%- endif -%}
-              </div>
-            {%- endfor -%}
-          </div>
-        {%- endif -%}
+<div class="gallery" data-photo-gallery>
+  <div class="gallery-toolbar">
+    <nav aria-label="Photography years">
+      {%- for year in photography.pages -%}
+        <a href="{{ year.url | relative_url }}" {% if year.slug == current_page %}aria-current="page"{% endif %}>
+          {{- year.title | escape -}}
+        </a>
+      {%- endfor -%}
+    </nav>
+    <div class="gallery-tools" hidden>
+      <button type="button" data-slideshow aria-label="Start slideshow" title="Start slideshow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z"/></svg>
+        <span>Slideshow</span>
+      </button>
+      <div role="group" aria-label="Gallery layout">
+        <button type="button" data-view="mosaic" aria-label="Mosaic view" title="Mosaic view" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v18H3zM14 3h7v7h-7zM14 14h7v7h-7z"/></svg>
+        </button>
+        <button type="button" data-view="grid" aria-label="Grid view" title="Grid view" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+        </button>
       </div>
-    {%- endfor -%}
-  </section>
-  {%- endif -%}
-{%- endfor -%}
+    </div>
+  </div>
 
-{%- if rendered_collection_count == 0 -%}
-  <p>No photographs were found for this page.</p>
-{%- endif -%}
+  {%- assign photo_count = 0 -%}
+  {%- for collection in photography.collections -%}
+    {%- assign collection_page = collection.page | default: first_page -%}
+    {%- if photography.pages and collection_page != current_page -%}{%- continue -%}{%- endif -%}
+    {%- for set in collection.sets -%}
+      {%- assign set_title = set.title | strip -%}
+      {%- if set.photos.size > 0 -%}
+        <section class="gallery-set" data-photo-set>
+          <header>
+            <h2 data-set-title>{{ collection.title | escape }}
+              {%- if set_title != "" %} <span>{{ set_title }}</span>{% endif -%}
+            </h2>
+            <span>{{ set.photos.size }} {% if set.photos.size == 1 %}photo{% else %}photos{% endif %}</span>
+          </header>
+          <div class="gallery-photos" data-count="{{ set.photos.size }}">
+            {%- for photo in set.photos -%}
+              {%- capture fallback_alt -%}{{ collection.title }}{% if set_title != "" %}, {{ set_title | strip_html }}{% endif %}, photo {{ forloop.index }}{%- endcapture -%}
+              <figure>
+                <a href="{{ photo.image | relative_url }}" data-photo>
+                  <img src="{{ photo.preview | default: photo.image | relative_url }}"
+                    alt="{{ photo.alt | default: photo.title | default: fallback_alt | escape }}"
+                    {% if photo_count == 0 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+                </a>
+                {%- if photo.title or photo.description -%}
+                  <figcaption data-caption>
+                    {%- if photo.title %}<strong>{{ photo.title | escape }}</strong>{% endif -%}
+                    {%- if photo.description %}<p>{{ photo.description }}</p>{% endif -%}
+                  </figcaption>
+                {%- endif -%}
+              </figure>
+              {%- assign photo_count = photo_count | plus: 1 -%}
+            {%- endfor -%}
+          </div>
+        </section>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- if photo_count == 0 -%}
+    <p>No photographs were found for this page.</p>
+  {%- endif -%}
+</div>
