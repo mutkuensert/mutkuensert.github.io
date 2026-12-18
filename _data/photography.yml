@@ -10,6 +10,34 @@ pages:
     url: "/photography/2014-2018/"
 
 collections:
+  - title: "2026, Konya"
+    page: "2026"
+    sets:
+      - title: "A fox"
+        photos:
+          - image: "assets/image/20261211_fox_in_konya/DSC_6457EDW.webp"
+            description: >-
+              It was an interesting night. We came across a fox on a hill we visit from time to time. 
+              It got its share of the cat food too.
+          - image: "assets/image/20261211_fox_in_konya/DSC_6455EDW.webp"
+          - image: "assets/image/20261211_fox_in_konya/DSC_6517EDW.webp"
+          - image: "assets/image/20261211_fox_in_konya/DSC_6452EDW.webp"
+
+  - title: "2026, Konya"
+    page: "2026"
+    sets:
+      - title: "The Lantern Procession (Fener Alayı)"
+        photos:
+          - image: "assets/image/20261209_lights_konya/DSC_6317EDW.webp"
+            description: >-
+              The Lantern Procession marks the beginning of Şivlilik, a long-standing tradition unique to Konya. 
+              It is held to celebrate the arrival of Rajab, Sha’ban, and Ramadan, the three sacred months in Islam. 
+              Children and their families illuminate the streets with colorful lanterns, and the following morning, children go from door to door collecting sweets and other treats. 
+              This tradition aims to strengthen community bonds and preserve cultural heritage for future generations.
+          - image: "assets/image/20261209_lights_konya/DSC_6323W.webp"
+          - image: "assets/image/20261209_lights_konya/DSC_6010EDW.webp"
+          - image: "assets/image/20261209_lights_konya/DSC_6145EDW.webp"
+
   - title: "2026, Alanya"
     page: "2026"
     sets:
